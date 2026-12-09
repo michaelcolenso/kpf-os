@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kpf-os"
+version = "0.1.0"
+description = "Optimal agentic operating system and deterministic toolbelt for ideating, validating, pre-selling, building, launching, and maintaining knowledge products."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+kpf = "kpf_os.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kpf_os"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
