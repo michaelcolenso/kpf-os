@@ -1,0 +1,96 @@
+name: Release Product
+
+on:
+  push:
+    tags:
+      - "*-v*"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Product slug under products/"
+        required: true
+        type: string
+      tag:
+        description: "Release tag (e.g. build-what-pays-v1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve product slug and tag
+        id: meta
+        env:
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            SLUG="$INPUT_SLUG"
+            TAG="$INPUT_TAG"
+          else
+            TAG="$REF_NAME"
+            SLUG="${REF_NAME%-v*}"
+          fi
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install kpf-os CLI
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Install pandoc and typst
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          mkdir -p /tmp/typst_dl
+          gh release download -R typst/typst -p "*x86_64-unknown-linux-musl.tar.xz" -D /tmp/typst_dl
+          tar -xf /tmp/typst_dl/*x86_64-unknown-linux-musl.tar.xz -C /tmp/typst_dl
+          sudo install -m 755 /tmp/typst_dl/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
+          rm -rf /tmp/typst_dl
+          typst --version
+          pandoc --version | head -n 2
+
+      - name: Run Gates 4-5 and Build Single-Source Release Bundle
+        env:
+          SLUG: ${{ steps.meta.outputs.slug }}
+        run: |
+          kpf check-quality "products/$SLUG"
+          kpf build "products/$SLUG"
+          kpf check-launch "products/$SLUG"
+
+      - name: Publish GitHub Release with Compiled Deliverables
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLUG: ${{ steps.meta.outputs.slug }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          ASSETS=(
+            "products/$SLUG/dist/${SLUG}_Core_Guide.pdf"
+            "products/$SLUG/dist/${SLUG}_Quick_Start.pdf"
+            "products/$SLUG/dist/${SLUG}_Core_Guide.epub"
+            "products/$SLUG/dist/${SLUG}_Asset_Pack.zip"
+          )
+          if [ -f "products/$SLUG/launch/cover.png" ]; then
+            ASSETS+=("products/$SLUG/launch/cover.png")
+          fi
+          gh release create "$TAG" \
+            --title "$SLUG ($TAG)" \
+            --generate-notes \
+            "${ASSETS[@]}"
