@@ -1,12 +1,4 @@
-# Build What Pays
-
-# The Six-Filters System for Finding Business Ideas That Actually Work
-
----
-
----
-
-## Framework at a Glance
+# Framework at a Glance
 
 Before you dive in, here's the complete system on one page:
 

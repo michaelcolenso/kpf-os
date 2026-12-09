@@ -6,10 +6,37 @@ from pathlib import Path
 import shutil
 import zipfile
 
-from kpf_os.builder import build_product
+from kpf_os.builder import build_product, markdown_to_typst
 from kpf_os.launch_check import run_launch_check
 from kpf_os.scaffold import scaffold_product
 from kpf_os.updates import classify_update_signal
+
+
+def test_markdown_to_typst_tables_rules_blanks_and_underscores() -> None:
+    sample = (
+        "# Scorecard\n\n"
+        "Use `my_code_id` and field snake_case_name with *care* carefully.\n\n"
+        "**Opportunity:** _______________________________________________\n\n"
+        "| Filter | Score | Notes |\n"
+        "|---|---|---|\n"
+        "| Buyer Clarity | 5 | Uses exact **trigger** ($29) |\n\n"
+        "---\n\n"
+        "> \"Hope is not a channel.\"\n\n"
+        "---\n"
+    )
+    rendered = markdown_to_typst(sample)
+    assert "#kpf-table(" in rendered
+    assert "[*Filter*], [*Score*], [*Notes*]" in rendered
+    assert "*trigger*" in rendered
+    assert "_care_" in rendered
+    assert "B_OPEN" not in rendered and "BOPEN" not in rendered
+    assert "#blank-line()" in rendered
+    assert "#kpf-rule()" in rendered
+    assert "snake\\_case\\_name" in rendered
+    assert "`my_code_id`" in rendered
+    assert '#callout("\\"Hope is not a channel.\\"")' in rendered
+    # Trailing chapter-end rule should be stripped cleanly
+    assert not rendered.rstrip().endswith("#kpf-rule()")
 
 
 def test_scaffold_build_and_launch_check_end_to_end(tmp_path: Path) -> None:

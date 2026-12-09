@@ -230,6 +230,8 @@ def cmd_build(
     typer.echo(f"Built Asset Pack:    {result.asset_zip}")
     if result.pdf_path:
         typer.echo(f"Compiled PDF:        {result.pdf_path}")
+    if result.quick_start_pdf:
+        typer.echo(f"Compiled Quick Start:{result.quick_start_pdf}")
     if result.epub_path:
         typer.echo(f"Compiled EPUB:       {result.epub_path}")
     if result.update_digest:

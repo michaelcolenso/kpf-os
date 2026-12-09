@@ -22,7 +22,7 @@ gates:
   gate_3_market_sprint:
     decision: PENDING
     timestamp: null
-    notes: Ready for 7-14 day Ghost Offer / Micro-Asset sprint in r/FulfillmentByAmazon, r/EtsySellers, and US Product Safety Compliance FB group.
+    notes: 'Stage 2 Sprint Pack prepared in sprint/ (micro-asset checklist + PDF, $49/$79 ghost offer pre-sale page, Reddit/FB teardowns, DM scripts, sprint_tracker.csv). Awaiting live outreach results (>=3 pre-orders OR >=2 paid concierge OR >=25 opt-ins + >=5 pain replies).'
   gate_4_quality_parity:
     decision: PENDING
     timestamp: null

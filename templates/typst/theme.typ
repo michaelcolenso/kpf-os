@@ -13,8 +13,31 @@
   fill: tint,
   stroke: (left: 2.5pt + accent),
   radius: (right: 2pt),
-  text(size: 10pt, style: "italic", fill: ink, msg),
+  {
+    set text(size: 10pt, style: "italic", fill: ink)
+    msg
+  },
 )
+
+#let kpf-rule() = {
+  v(0.4em)
+  line(length: 100%, stroke: 0.5pt + rule-color)
+  v(0.4em)
+}
+
+#let blank-line() = box(width: 1fr, line(length: 100%, stroke: 0.5pt + rule-color))
+
+#let kpf-table(cols, ..cells) = {
+  v(0.4em)
+  table(
+    columns: cols,
+    inset: 7pt,
+    stroke: 0.5pt + rule-color,
+    fill: (_, row) => if row == 0 { tint } else { none },
+    ..cells,
+  )
+  v(0.5em)
+}
 
 #let kpf-doc(
   title: "",
@@ -45,6 +68,7 @@
 
   set text(size: 10.5pt, fill: ink)
   set par(leading: 0.72em, spacing: 0.95em, justify: false)
+  show heading: set block(sticky: true)
 
   show heading.where(level: 1): it => {
     v(1.2em, weak: true)
