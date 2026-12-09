@@ -1,0 +1,33 @@
+slug: build-what-pays
+title: Build What Pays
+niche: solo builder opportunity selection and validation
+price_usd: 29.0
+core_promise: A ruthless scoring system—the Six Filters—that lets solo builders evaluate
+  business ideas before wasting months building the wrong thing.
+version: 1.0.0
+living: false
+validation_mode: authority_seed
+bypass_reason: Flagship category-authority field manual imported from book-project publication-ready manuscript.
+stage: stage_5_launch_ready
+overrides_used: 0
+gates:
+  gate_1_evidence:
+    decision: BYPASSED
+    timestamp: '2026-12-09T08:25:00Z'
+    notes: Flagship authority asset (authority_seed mode).
+  gate_2_score:
+    decision: BYPASSED
+    timestamp: '2026-12-09T08:25:00Z'
+    notes: Flagship authority asset (authority_seed mode).
+  gate_3_market_sprint:
+    decision: BYPASSED
+    timestamp: '2026-12-09T08:25:00Z'
+    notes: Explicit authority_seed bypass logged in state.yaml.
+  gate_4_quality_parity:
+    decision: PASS
+    timestamp: '2026-12-09T08:25:06Z'
+    notes: kpf check-quality passed (17 chapters, 7,270 words, 5-Asset Pack + 2 bonuses, zero open P1 blockers).
+  gate_5_launch_consistency:
+    decision: PASS
+    timestamp: '2026-12-09T08:25:07Z'
+    notes: kpf build + kpf check-launch passed (single-source Core Guide, Typst source, Asset Pack ZIP, 5 launch assets aligned to $29).

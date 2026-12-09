@@ -19,6 +19,15 @@ from .memory import (
 )
 from .models import EvidenceReport
 from .quality_gate import run_quality_gate
+from .radar import (
+    AdapterName,
+    RadarHit,
+    rank_radar_hits,
+    search_data_gov,
+    search_hn,
+    search_reddit,
+    write_radar_report,
+)
 from .scaffold import scaffold_product
 from .scoring import evaluate_opportunity
 from .updates import classify_update_signal
@@ -30,8 +39,10 @@ app = typer.Typer(
 )
 intake_app = typer.Typer(help="WIP-capped 3-slot discovery intake manager.")
 memory_app = typer.Typer(help="Atomic cross-run institutional memory manager.")
+radar_app = typer.Typer(help="Opportunity Radar live signal mining (data.gov, HN, Reddit).")
 app.add_typer(intake_app, name="intake")
 app.add_typer(memory_app, name="memory")
+app.add_typer(radar_app, name="radar")
 
 
 def _repo_root() -> Path:
@@ -364,3 +375,68 @@ def cmd_memory_summary(
     counts = memory_summary((root or _repo_root()) / "memory")
     for key, count in counts.items():
         typer.echo(f"  {key}: {count}")
+
+
+# ---------------------------------------------------------------------------
+# Opportunity Radar Commands
+# ---------------------------------------------------------------------------
+
+@radar_app.command("mine")
+def cmd_radar_mine(
+    query: str = typer.Argument(..., help="Search query (e.g. 'building permits' or 'CPSIA compliance')."),
+    sources: str = typer.Option(
+        "data_gov,hn",
+        "--sources",
+        help="Comma-separated adapters: data_gov, hn, reddit",
+    ),
+    limit: int = typer.Option(5, "--limit", min=1, max=25, help="Max results per source."),
+    add_top: int = typer.Option(
+        0, "--add-top", min=0, help="Automatically add top N ranked hits to intake/backlog.yaml."
+    ),
+    out_dir: Optional[Path] = typer.Option(None, "--out-dir", help="Report output directory."),
+    root: Optional[Path] = typer.Option(None, "--root"),
+) -> None:
+    """Mine live signals from data.gov, HN, and/or Reddit and rank via unified 30-pt rubric."""
+    base = root or _repo_root()
+    requested: list[AdapterName] = []
+    for raw in [s.strip() for s in sources.split(",") if s.strip()]:
+        if raw not in ("data_gov", "hn", "reddit"):
+            typer.echo(f"ERROR: Unsupported radar source '{raw}'. Use data_gov, hn, or reddit.", err=True)
+            raise typer.Exit(code=1)
+        requested.append(raw)  # type: ignore[arg-type]
+
+    adapter_map = {
+        "data_gov": search_data_gov,
+        "hn": search_hn,
+        "reddit": search_reddit,
+    }
+    hits: list[RadarHit] = []
+    for src in requested:
+        try:
+            src_hits = adapter_map[src](query, rows=limit)
+            hits.extend(src_hits)
+            typer.echo(f"  [{src}] fetched {len(src_hits)} hit(s)")
+        except Exception as exc:
+            typer.echo(f"  [{src}] WARN: fetch failed ({exc})", err=True)
+
+    if not hits:
+        typer.echo("No hits retrieved from any selected source.", err=True)
+        raise typer.Exit(code=1)
+
+    ranked = rank_radar_hits(hits)
+    report_dir = out_dir or (base / "intake" / "radar_reports")
+    json_path, md_path = write_radar_report(report_dir, query, requested, ranked)
+    typer.echo(f"Ranked {len(ranked)} candidates -> {md_path}")
+    typer.echo(f"JSON telemetry: {json_path}")
+
+    for idx, item in enumerate(ranked[:5], start=1):
+        typer.echo(
+            f"  #{idx} [{item.evaluation.total_score}/30] ({item.source}) {item.title}"
+        )
+
+    if add_top > 0:
+        for item in ranked[:add_top]:
+            engine = "dirty_data" if item.source == "data_gov" else "money_trails"
+            entry = add_idea(base, title=item.title, engine=engine)
+            typer.echo(f"  -> Added to backlog: {entry['id']}")
+

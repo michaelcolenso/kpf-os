@@ -63,6 +63,7 @@ The agent reads [`CLAUDE.md`](CLAUDE.md) first, loads each playbook in `playbook
 
 | Command | Purpose |
 |---|---|
+| `kpf radar mine "<query>" --sources data_gov,hn,reddit` | Mine live signals from data.gov, HN Algolia, and Reddit and rank via 30-pt Six-Filter rubric |
 | `kpf intake status [--strict]` | Show WIP-capped discovery slots (`SLOT-1..3`) and 7-day deadlines |
 | `kpf intake add "<idea>" --engine <money_trails\|dirty_data\|workflow>` | Add a raw idea to `intake/backlog.yaml` |
 | `kpf intake promote <idea-id> --slot SLOT-1` | Promote an idea into an empty rotation slot (enforces WIP ≤ 3) |

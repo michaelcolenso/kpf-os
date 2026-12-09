@@ -1,0 +1,33 @@
+slug: cpsia-cpc-compliance-kit
+title: Amazon & Etsy CPSIA / CPC Compliance Field Kit
+niche: CPSIA CPC and CPSC eFiling Compliance for Small Amazon FBA and Etsy Sellers
+price_usd: 97.0
+core_promise: Pass Amazon CPC reviews, prepare July 2026 CPSC eFiling, and avoid $1,000+/SKU
+  testing mistakes using a single operational compliance pack.
+version: 1.0.0
+living: true
+validation_mode: commercial
+bypass_reason: ''
+stage: stage_2_market_sprint
+overrides_used: 0
+gates:
+  gate_1_evidence:
+    decision: PASS
+    timestamp: '2026-12-09T08:26:02Z'
+    notes: 6 URL-backed spending signals ($79-$3,000/SKU), 12 verbatim VoC quotes, 7 named communities.
+  gate_2_score:
+    decision: PASS
+    timestamp: '2026-12-09T08:26:02Z'
+    notes: 'Score 28/30 (ADVANCE), Semantic Consistency OK. 1 Kill Signal flagged: legally_contaminated_no_sme — SME compliance review + buyer legal disclaimer mandatory in Stage 3 before drafting.'
+  gate_3_market_sprint:
+    decision: PENDING
+    timestamp: null
+    notes: Ready for 7-14 day Ghost Offer / Micro-Asset sprint in r/FulfillmentByAmazon, r/EtsySellers, and US Product Safety Compliance FB group.
+  gate_4_quality_parity:
+    decision: PENDING
+    timestamp: null
+    notes: ''
+  gate_5_launch_consistency:
+    decision: PENDING
+    timestamp: null
+    notes: ''

@@ -1,0 +1,27 @@
+product:
+  slug: "build-what-pays"
+  title: "Build What Pays"
+  global_word_target: 8000
+  personalization: skipped
+  personalization_rationale: "Set rationale or replace with personalization spec if high-value finite variation applies."
+
+five_asset_map:
+  master_tracker: "assets/01_master_tracker.csv"
+  go_no_go_gate: "assets/02_go_no_go_gate.md"
+  sequence_checklist: "assets/03_sequence_checklist.md"
+  worksheet: "assets/04_worksheet.md"
+  verification_sheet: "assets/05_verification_sheet.md"
+
+chapters:
+  - id: "ch01"
+    title: "The Core Bottleneck and Go/No-Go Filter"
+    promise: "Diagnose whether this workflow applies and pass the Go/No-Go gate in 10 minutes."
+    target_words: 1500
+    prerequisites: []
+    status: pending
+    required_assets:
+      - "02_go_no_go_gate.md"
+    key_beats:
+      - "Lead with the expensive mistake buyers currently make"
+      - "Show the exact binary Go/No-Go criteria"
+      - "Walk through one worked pass example and one explicit kill example"

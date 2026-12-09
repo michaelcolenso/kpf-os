@@ -1,0 +1,83 @@
+{
+  "niche": "CPSIA CPC and CPSC eFiling Compliance for Small Amazon FBA and Etsy Sellers",
+  "spending_signals": [
+    {
+      "source_url": "https://www.reddit.com/r/FulfillmentByAmazon/comments/13ynu8i/childrens_product_certificate_cost/",
+      "quote": "I'm being quoted $1400 to test 3 toys from the manufacturer we'd like to work with. Does that seem reasonable?",
+      "signal_type": "service_spend",
+      "amount_usd": 1400.0
+    },
+    {
+      "source_url": "https://www.reddit.com/r/aliexpressreviews/comments/1nf2pdo/bought_toys_from_aliexpress_for_resale_now/",
+      "quote": "Here's where I'm freaking out: labs are quoting around $800-$1,500 per SKU to run all the tests and issue the paperwork.",
+      "signal_type": "service_spend",
+      "amount_usd": 1150.0
+    },
+    {
+      "source_url": "https://www.reddit.com/r/Etsy/comments/1jlxucr/cpsia_testing_help/",
+      "quote": "Overseas testing is significantly cheaper than u.s. testing. $180 in China ; $400-1200 in U.S.",
+      "signal_type": "service_spend",
+      "amount_usd": 800.0
+    },
+    {
+      "source_url": "https://portcert.com/pricing/",
+      "quote": "CPSC Certificate Pricing: $79 per Product - Your Children's Product Certificate, written from your lab reports, Product Registry import file (CPSC's CSV template).",
+      "signal_type": "service_spend",
+      "amount_usd": 79.0
+    },
+    {
+      "source_url": "https://www.shadowops.im/",
+      "quote": "Hire a freelancer: $90-295 per certificate | Optional Pro $99/yr.",
+      "signal_type": "service_spend",
+      "amount_usd": 195.0
+    },
+    {
+      "source_url": "https://www.reddit.com/r/sylvanianfamilies/comments/1utis90/important_information_for_toy_collectors_in_the/",
+      "quote": "Each product has to be third-party tested, costing toy companies between $180 and $3,000 per product to produce a Children's Product Certificate (CPC).",
+      "signal_type": "service_spend",
+      "amount_usd": 1500.0
+    }
+  ],
+  "pain_map": {
+    "situational_buyer": "Small Amazon FBA, Etsy, and independent US importers selling toys or children's items (<12 yrs) facing Amazon CPC rejection loops or mandatory CPSC eFiling (effective July 8, 2026)",
+    "core_question": "How do I scope the exact minimum required CPSC/ASTM F963 tests, assemble an Amazon-accepted CPC + 6-sided photo packet, and prepare CPSC eFiling without wasting $1,000+ per SKU or getting my ASINs blocked?",
+    "current_workaround": "Piecing together conflicting Reddit advice, guessing which CFR standards apply, paying $90-$295/SKU to freelancers or overpaying US labs $800-$1,500/SKU, and blindly resubmitting rejected Amazon compliance tickets.",
+    "consequence": "Blocked ASINs, frozen FBA inventory accumulating storage fees, $800-$3,000/SKU wasted re-testing, or customs holds under the July 2026 CPSC eFiling mandate.",
+    "named_communities": [
+      "r/FulfillmentByAmazon",
+      "r/AmazonFBA",
+      "r/AmazonFBATips",
+      "r/VendorCentral",
+      "r/Etsy",
+      "r/EtsySellers",
+      "Facebook: US Product Safety Compliance"
+    ]
+  },
+  "language_bank": [
+    "labs are quoting around $800-$1,500 per SKU to run all the tests and issue the paperwork",
+    "I feel like I walked into a nightmare because I thought suppliers would have this stuff ready, but apparently they don't",
+    "I am struggling with so many rejections with no guidance on how to fix the issues",
+    "They will reject testing lab and cpc for wrong format, missing verbiage or bullet points",
+    "A certificate issued under your supplier's internal product name instead of your listing name will get flagged",
+    "ASINs still blocked... supplier inventory stuck. storage costs and lost sales continuing. appeals looping into template rejections",
+    "you will need to e-file the product certificate data beginning July 8, 2026. This new system is a beast",
+    "No testing required is not no certificate required",
+    "Often vendors do not share 6-sided images and image with barcode and packaging etc., so lab test reports are alone not enough",
+    "A lot of sellers keep resubmitting the same docs without realizing one small mismatch is what keeps triggering the rejection",
+    "I'm being quoted $1400 to test 3 toys from the manufacturer we'd like to work with",
+    "Soooooo tired of all these hoops!"
+  ],
+  "target_price_usd": 97.0,
+  "competitor_max_price_usd": 1400.0,
+  "scores": {
+    "buyer_clarity": 5,
+    "pain_severity_and_spending": 5,
+    "monetization_value_wedge": 5,
+    "distribution_realism": 5,
+    "build_and_asset_feasibility": 4,
+    "defensibility_and_leverage": 4
+  },
+  "kill_signals": [
+    "legally_contaminated_no_sme"
+  ]
+}

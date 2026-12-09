@@ -1,0 +1,3 @@
+item_id,workstream,owner,status,blocker,due_date,verification_evidence
+ITEM-01,{{BUYER_INPUT: Primary workstream name}},{{BUYER_INPUT: Owner}},Not Started,None,{{BUYER_INPUT: YYYY-MM-DD}},{{BUYER_INPUT: Proof artifact or link}}
+ITEM-02,{{BUYER_INPUT: Secondary workstream name}},{{BUYER_INPUT: Owner}},Not Started,None,{{BUYER_INPUT: YYYY-MM-DD}},{{BUYER_INPUT: Proof artifact or link}}

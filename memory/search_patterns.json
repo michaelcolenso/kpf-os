@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "query": "site:reddit.com \"paid\" OR \"spent\" \"CPSIA\" OR \"children's product certificate\" testing cost",
+    "channel": "reddit",
+    "effectiveness": "high",
+    "notes": "Surfaced concrete 80-,000/SKU lab quotes, ,400/3-toy quotes, and Amazon CPC rejection loops.",
+    "recorded_at": "2026-12-09T08:26:03+00:00"
+  },
+  {
+    "query": "site:reddit.com \"Amazon\" \"CPC\" rejected OR \"compliance\" \"test report\" cost OR suspended",
+    "channel": "reddit",
+    "effectiveness": "high",
+    "notes": "Surfaced exact literal-matching rejection causes (supplier internal name, age-grade mismatch, 6-sided photos, July 2026 CPSC eFiling).",
+    "recorded_at": "2026-12-09T08:26:03+00:00"
+  }
+]

@@ -27,3 +27,12 @@ jobs:
 
       - name: Validate intake WIP invariants
         run: kpf intake status --strict
+
+      - name: Verify Product #1 (Build What Pays) Gates 4-5 & Single-Source Build
+        run: |
+          kpf check-quality products/build-what-pays
+          kpf build products/build-what-pays
+          kpf check-launch products/build-what-pays
+
+      - name: Verify Live Validated Candidate (CPSIA/CPC) Gates 1-2
+        run: kpf score products/cpsia-cpc-compliance-kit/evidence.json
